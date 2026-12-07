@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedicatorias para mi preciosa 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .seccion-titulo {
+      font-family: 'Caveat', cursive;
+      color: #3a0ca3;
+      font-size: 2.2rem;
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+
+    .cancion {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 20px;
+      margin: 0 auto 24px;
+      max-width: 650px;
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cancion iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 18px;
+    }
+
+    .cancion .mensaje-cancion {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: #ff6fae;
+      margin: 0;
+      text-align: center;
+    }
+
+    .btn-brillo {
+      background: linear-gradient(135deg, #ffc6ff, #ffb3c1);
+      color: #9d0208;
+      margin-top: 14px;
+    }
+
+    .foto.oculta {
+      display: none;
+    }
+
+    .foto.mostrar {
+      display: block;
+      animation: aparecer 0.8s ease-out;
+    }
+
+    .particula {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.4rem;
+      animation: subirParticula 1.6s ease-out forwards;
+      z-index: 5;
+    }
+
+    @keyframes subirParticula {
+      0%   { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--giro)); }
+    }
+
+    .contenedor-brillo {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body class="pagina2 pagina-larga" data-emojis="💌,🌷,💙">
+
+  <main class="album entrada">
+    <header class="album-header">
+      <p class="kaomoji">(｡•̀ᴗ-)✧</p>
+      <h1>Dedicatorias para mi preciosa &lt;3</h1>
+      <p>Palabras escritas solo para ti</p>
+    </header>
+
+    <!-- ===== CANCIONES ===== -->
+    <h2 class="seccion-titulo">Canciones para ti 🎶</h2>
+
+    <article class="cancion revelar">
+      <iframe src="https://www.youtube.com/watch?v=3gJASJXgOho&list=RD3gJASJXgOho&start_radio=1" title="Canción 1"
+        loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <p class="mensaje-cancion">Esta canción te la dedico :)), porque describe muy bien lo que siento cuando estoy lejos de ti. Desde que empezaste tu turno y tus residencias, te he extrañado todos los días, y muchas veces lo único que tengo es esperar a que el tiempo pase rápido para poder verte en persona cuando vienes en la uni. Cuando pienso en ti, siento que vives pronto podre cumplir lo que tanto anhelo. Por eso todo se vuelve bonito cuando entras en mis pensamientos vivi.</p>
+      <p class="mensaje-cancion">Hay partes que me recuerdan mucho a nosotros: "¿Puedo conseguir un beso?" y "no sé si volveré a verte". Son días en los que no sé cuándo podré verte en persona, y aunque se me hace difícil, siempre te expreso mis ganas de estar contigo, de abrazarte, de besarte aunque no lo diga jajajsk y de verte pronto. Cada mensaje tuyo y cada "yo también tqm" me dan fuerza para seguir esperandote.</p>
+      <p class="mensaje-cancion">Esta canción es mi forma de decirte que te quiero mucho, que eres muy especial para mí, y que pienso en ti aunque no estés cerca. Quería que la escucharas sabiendo que, aunque la distancia y los turnos nos separen, mi corazón siempre te busca vivi.</p>
+    </article>
+
+    <article class="cancion revelar">
+      <iframe src="https://www.youtube.com/watch?v=HZcRKJf7rOI&list=RDHZcRKJf7rOI&start_radio=1" title="Canción 2"
+        loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <p class="mensaje-cancion">Vivi, no sé qué va a pasar con los caminos de cada quien, pero sé que nadie me hace sentir como tú, tu cariño, tu aprecio, tu forma de ser, eso es lo que más me gusta de ti. Desde que te conocí, hasta los días grises se ven más bonitos y brillan, y no quiero que eso se pierda...</p>
+    </article>
+
+    <article class="cancion revelar">
+      <iframe src="https://www.youtube.com/watch?v=QhRDpjI6haI&list=RDQhRDpjI6haI&start_radio=1" title="Canción 4"
+        loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <p class="mensaje-cancion">Todo lo que más quiero ya lo encontré en ti. Cada vez que estoy contigo, el tiempo se detiene y me gusta que detenga porque eso significa estar a tu lado.</p>
+      <p class="mensaje-cancion">Contigo, cada platica se siente como el lugar donde quiero estar, y eso es lo que más me gusta de nosotros, sobre todo de ti mi fresita :3.</p>
+    </article>
+
+    <!-- ===== DEDICATORIAS CON IMÁGENES ===== -->
+    <h2 class="seccion-titulo">Only you 💕</h2>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Mira aqui tenemos a la chica mas linda y hermosa que mis ojos han visto en los ultimos tiempos :3</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/mipreciosa.jpeg">
+        <img src="img/mipreciosa.jpeg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Asi quiero estar contigo siempre, mi preciosa :3</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/romantic.jpg">
+        <img src="img/romantic.jpg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Recuerdas el dia que nos vimos en la uni (18 de agosto), y nos abrazamos con tanto cariño, ojala ese abrazo pudiera durar siempre sin despegarme de ti :3</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/hug.jpg">
+        <img src="img/hug.jpg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Cuando te veo, mi corazón se acelera y siento una alegría que no puedo explicar, me encanta tu lindo cabello, esos hermosos ojos que tienes y tu sonrisa linda :3</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/cats.jpg">
+        <img src="img/cats.jpg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Te hago una cordial invitación para pasar tiempos juntos, besarnos o.0, y tomarnos de la mano, te quiero muchooo mi chica linda 💕✨</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/animekiss.jpg">
+        <img src="img/animekiss.jpg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <article class="recuerdo revelar contenedor-brillo">
+      <h3>Para ti 💗💌</h3>
+      <p>Si pudiera regresar el tiempo para arreglar mis errores de los cuales me arrepiento, no te dejaría ir jamás, lamento muchas cosas desagradables que pasaron entre nosotros, eres una chica increible, te valoro, estimo y quiero mucho aunque no lo creas, eres una chica muy especial para mi y creo que lo sabes muy bien, nunca quisiera dejar de hablarte ni separarme de ti, siempre pienso, que bueno que te envíe ese mensaje random en aquel 20 de diciembre, fue una de las mejores decisiones que pude tomar realmente, como no tienes una idea, haz impactado mucho en mi y por eso tambien agradezco tu tiempo a mi lado.</p>
+      <button class="btn-brillo">Toca aquí 💖</button>
+      <figure class="foto oculta" data-archivo="img/dedicatoria.jpg">
+        <img src="img/dedicatoria.jpg" alt="Recuerdo" onerror="this.parentElement.classList.add('sin-foto')">
+      </figure>
+    </article>
+
+    <div class="centrado">
+      <button class="btn-volver" data-ir="seccion2.html">⬅ Volver</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Brillitos y corazones al tocar el botón, luego se muestra la foto
+    const simbolos = ["💖", "💕", "✨", "🌸", "💗", "⭐", "💫"];
+
+    document.querySelectorAll(".btn-brillo").forEach(boton => {
+      boton.addEventListener("click", () => {
+        const tarjeta = boton.closest(".contenedor-brillo");
+        const foto = tarjeta.querySelector(".foto");
+
+        for (let i = 0; i < 24; i++) {
+          const p = document.createElement("span");
+          p.className = "particula";
+          p.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+          const angulo = Math.random() * Math.PI * 2;
+          const distancia = 60 + Math.random() * 110;
+          p.style.left = "50%";
+          p.style.top = "50%";
+          p.style.setProperty("--dx", Math.cos(angulo) * distancia + "px");
+          p.style.setProperty("--dy", Math.sin(angulo) * distancia + "px");
+          p.style.setProperty("--giro", (Math.random() - 0.5) * 180 + "deg");
+          tarjeta.appendChild(p);
+          setTimeout(() => p.remove(), 1700);
+        }
+
+        foto.classList.remove("oculta");
+        foto.classList.add("mostrar");
+        boton.textContent = "Mira la sorpresa 🌷";
+        boton.disabled = true;
+      });
+    });
+  </script>
+</body>
+</html>

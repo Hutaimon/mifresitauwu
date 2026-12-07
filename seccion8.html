@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiero proponerte una pregunta para ti 💖✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .cita-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 30px 20px;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.2);
+    }
+
+    .pregunta {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      color: #d6336c;
+      background: linear-gradient(135deg, #ffd6e8, #d6e4ff);
+      border-radius: 20px;
+      padding: 15px 20px;
+      margin: 0 0 20px;
+    }
+
+    .calendario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .mes {
+      background: #fff8fc;
+      border-radius: 20px;
+      padding: 12px;
+      width: 260px;
+      box-shadow: 0 4px 14px rgba(255, 143, 171, 0.3);
+    }
+
+    .mes h4 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: #9d4edd;
+      margin: 0 0 8px;
+    }
+
+    .grilla {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .grilla span.nombre-dia {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #9d4edd;
+      text-align: center;
+    }
+
+    .dia {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      box-shadow: none;
+      background: transparent;
+      color: #5c5470;
+      font-size: 0.85rem;
+      margin: 0 auto;
+    }
+
+    .dia:hover {
+      background: #ffe0f0;
+      transform: none;
+    }
+
+    .dia.seleccionado {
+      background: #ffb3d9;
+      color: #9d0208;
+      font-weight: 700;
+      box-shadow: 0 0 0 3px #ffc6ff;
+    }
+
+    .botones-cita {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 90px;
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    .btn-si {
+      background: linear-gradient(135deg, #ffb3c1, #ff8fab);
+      color: #9d0208;
+      font-size: 1.2rem;
+    }
+
+    .btn-no {
+      background: #cfd8ff;
+      color: #3a0ca3;
+    }
+
+    .btn-no.huyendo {
+      position: absolute;
+      transition: left 0.25s, top 0.25s;
+    }
+
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 20, 60, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .modal-fondo.oculto {
+      display: none;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 25px;
+      padding: 30px 25px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      animation: aparecer 0.5s ease-out;
+    }
+
+    .modal .gatito {
+      font-size: 4rem;
+      display: block;
+    }
+
+    .modal h3 {
+      font-size: 2rem;
+      color: #d6336c;
+      margin: 10px 0;
+    }
+
+    .modal p {
+      font-size: 1.1rem;
+    }
+
+    .modal-cerrar {
+      background: linear-gradient(135deg, #a0c4ff, #ffc6ff);
+      color: #3a0ca3;
+    }
+  </style>
+</head>
+<body class="pagina2 pagina-larga" data-emojis="🐱,🐈,🌸,🍓">
+
+  <main class="album entrada">
+    <header class="album-header">
+      <p class="kaomoji">૮ ˶ᵔ ᵕ ᵔ˶ ა ♡</p>
+      <h1>Una pregunta para ti</h1>
+      <p>Elige un día y responde con el corazón 🍓</p>
+    </header>
+
+    <section class="cita-card revelar">
+      <div class="pregunta">
+        ¿Quieres tener una cita conmigo, mi linda y bella chica :3? 💕
+      </div>
+
+      <div class="calendario" id="calendario"></div>
+      <p id="fechaElegida" style="margin-top:18px; font-weight:700; color:#9d4edd;">
+        Aún no has elegido un día :((🌷
+      </p>
+
+      <div class="botones-cita" id="botonesCita">
+        <button class="btn-si" id="btnSi">Sí, acepto 💖✨🌟</button>
+        <button class="btn-no" id="btnNo">No :((</button>
+      </div>
+    </section>
+
+    <div class="centrado">
+      <button class="btn-volver" data-ir="seccion2.html">⬅ Volver</button>
+    </div>
+  </main>
+
+  <!-- Modal de "Porfavor acepta" -->
+  <div class="modal-fondo oculto" id="modal">
+    <div class="modal">
+      <span class="gatito">😿💔</span>
+      <h3>Porfavor acepta</h3>
+      <p>No te vas a arrepentir ✨</p>
+      <button class="modal-cerrar" id="btnCerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ===== Calendario: dic 2026 a ago 2027 =====
+    const nombresMeses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio",
+      "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    const nombresDias = ["L","M","M","J","V","S","D"];
+    const contenedorCal = document.getElementById("calendario");
+    const textoFecha = document.getElementById("fechaElegida");
+    let fechaSeleccionada = null;
+    let botonSeleccionado = null;
+
+    function formatear(d) {
+      return `${d.getDate()} de ${nombresMeses[d.getMonth()]} de ${d.getFullYear()}`;
+    }
+
+    function crearMes(anio, mes) {
+      const card = document.createElement("div");
+      card.className = "mes";
+      card.innerHTML = `<h4>${nombresMeses[mes]} ${anio}</h4>`;
+
+      const grilla = document.createElement("div");
+      grilla.className = "grilla";
+      nombresDias.forEach(n => {
+        const s = document.createElement("span");
+        s.className = "nombre-dia";
+        s.textContent = n;
+        grilla.appendChild(s);
+      });
+
+      const offset = (new Date(anio, mes, 1).getDay() + 6) % 7;
+      for (let i = 0; i < offset; i++) grilla.appendChild(document.createElement("span"));
+
+      const totalDias = new Date(anio, mes + 1, 0).getDate();
+      for (let d = 1; d <= totalDias; d++) {
+        const btn = document.createElement("button");
+        btn.className = "dia";
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+          if (botonSeleccionado) botonSeleccionado.classList.remove("seleccionado");
+          btn.classList.add("seleccionado");
+          botonSeleccionado = btn;
+          fechaSeleccionada = new Date(anio, mes, d);
+          textoFecha.textContent = "Día elegido: " + formatear(fechaSeleccionada) + " 💖";
+        });
+        grilla.appendChild(btn);
+      }
+
+      card.appendChild(grilla);
+      contenedorCal.appendChild(card);
+    }
+
+    let anio = 2026, mes = 11; // diciembre 2026
+    while (anio < 2027 || mes <= 7) {
+      crearMes(anio, mes);
+      mes++;
+      if (mes > 11) { mes = 0; anio++; }
+    }
+
+    // ===== Botón No que huye =====
+    const btnNo = document.getElementById("btnNo");
+    const contenedorBotones = document.getElementById("botonesCita");
+    const modal = document.getElementById("modal");
+    let intentos = 0;
+
+    function huir() {
+      if (intentos >= 3) return;
+      intentos++;
+      const maxX = Math.max(0, contenedorBotones.clientWidth - btnNo.offsetWidth);
+      const maxY = Math.max(0, contenedorBotones.clientHeight - btnNo.offsetHeight);
+      btnNo.classList.add("huyendo");
+      btnNo.style.left = Math.random() * maxX + "px";
+      btnNo.style.top = Math.random() * maxY + "px";
+    }
+
+    btnNo.addEventListener("mouseenter", huir);
+    btnNo.addEventListener("touchstart", e => { e.preventDefault(); huir(); }, { passive: false });
+
+    btnNo.addEventListener("click", () => {
+      if (intentos < 3) { huir(); return; }
+      modal.classList.remove("oculto");
+    });
+
+    document.getElementById("btnCerrar").addEventListener("click", () => {
+      modal.classList.add("oculto");
+    });
+
+    // ===== Botón Sí: envía correo y pasa a Confirmacion.html =====
+    const btnSi = document.getElementById("btnSi");
+    const URL_CORREO = "https://formsubmit.co/ajax/uisenkai@gmail.com";
+
+    btnSi.addEventListener("click", async () => {
+      if (!fechaSeleccionada) {
+        alert("Primero elige un día del calendario :D🌷");
+        return;
+      }
+      btnSi.disabled = true;
+      const texto = formatear(fechaSeleccionada);
+
+      const datos = new FormData();
+      datos.append("_subject", "Confirmacion de cita 💖✨🌟");
+      datos.append("_captcha", "false");
+      datos.append("fecha", texto);
+      datos.append("mensaje", "Ella aceptó la cita para el " + texto);
+
+      try {
+        const respuesta = await fetch(URL_CORREO, {
+          method: "POST",
+          body: datos,
+          headers: { "Accept": "application/json" }
+        });
+        const resultado = await respuesta.json();
+        console.log("Formsubmit:", resultado);
+    } catch (e) {
+      console.error("No se pudo enviar el correo", e);
+    }
+
+      window.location.href = "Confirmacion.html?fecha=" + encodeURIComponent(texto);
+    });
+  </script>
+</body>
+</html>
